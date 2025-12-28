@@ -1,0 +1,258 @@
+html, body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background-color:  #FFC800;
+}
+
+#head-display{
+    font-family: "Caprasimo", serif;
+    font-weight: lighter;
+    font-size: 3rem;
+}
+
+main{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    padding: 20px;
+    gap: 12px;
+}
+
+section{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    border: 3px solid #FFC800;
+    margin-block: 0.8em;
+    width: fit-content;
+    border-radius: 8px;
+
+    width: 1024px;
+    padding: 16px;
+
+    
+    box-shadow: 0px 4px 14px rgba(0,0,0,0.05);
+}
+
+section h2 {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-top: 0;
+}
+
+
+#bookForm{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#bookFormTitle, #bookFormAuthor, #bookFormYear{
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 4px;
+    font-size: 18px;
+    font-weight: lighter;
+    font-family: "Outfit", serif;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+input[type=text], input[type=number]{
+    font-family: "Outfit", sans-serif;
+    background: #fff0c9;
+    border: 2px solid #FFC800;
+    border-radius: 8px;
+    padding: 16px;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+    font-size: 24px;
+    width: 100%;
+}
+
+#bookFormSubmit, #searchSubmit {
+    font-family: "Outfit", sans-serif;
+    border-radius: 16px;
+    padding: 16px 24px;
+    border: 2px solid #FFC800;
+    background-color: white;
+    margin-top: 10px;
+    cursor: pointer;
+    width: 100%;
+}
+
+#bookFormSubmit:hover, #searchSubmit:hover{
+    background-color: #fff0c9;
+    transition: background-color 0.2s;
+}
+
+#searchBook {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#bookForm div:nth-child(4) {
+    display: flex;
+    align-items: center;
+    gap: 12px;           
+    border: 2px solid#FFC800;
+    border-radius: 8px;
+    width: fit-content;
+    padding: 5px 10px;
+}
+
+#bookForm div:nth-child(4) label{
+    margin-top: 10px;    
+    
+}
+
+#bookFormIsComplete {
+    width: 20px;
+    height: 20px;
+    accent-color: #FFC800;
+    cursor: pointer;
+}
+
+/*
+BOOK LIST
+*/
+
+#incompleteBookList,
+#completeBookList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.bookItem{
+    background: #fff9e6;
+    border: 2px solid #FFE182;
+    border-radius: 12px;
+    padding: 16px 20px;
+    width: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    box-shadow: 0px 6px 12px rgba(0,0,0,0.06);
+
+    font-family: "Outfit", sans-serif;
+}
+
+.bookItemTitle{
+    margin: 0;
+    font-size: 1.4rem;
+    font-family: "Outfit", sans-serif;
+    font-weight: 600;
+    color: #222;
+}
+
+.bookItemAuthor,
+.bookItemYear {
+    margin: 0;
+    font-size: 1rem;
+    color: #444;
+}
+
+.bookItem:last-child {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.bookItem button {
+    padding: 10px 14px;
+    font-family: "Outfit", sans-serif;
+    font-size: 0.9rem;
+    border-radius: 10px;
+    border: 2px solid #FFC800;
+    background: white;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-right: 8px;
+}
+
+.bookItem button:hover {
+    background: #fff0c9;
+}
+
+/* Styling Toast Box */
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column; 
+    gap: 12px; 
+}
+
+.toast-box {
+    background-color: #FFC800;
+    color: #000000;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    
+    padding: 16px 24px; 
+    min-width: 250px;
+    max-width: 350px;
+
+    border-radius: 12px; 
+    border: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    
+    /* Setup Animasi */
+    opacity: 0;
+    transform: translateX(100%);
+    animation: slideIn 0.5s forwards;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+.toast-box.hide {
+    animation: slideOut 0.4s ease-in forwards;
+}
